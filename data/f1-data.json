@@ -168,7 +168,7 @@
       "round": 21,
       "date": "2026-12-04",
       "name": "United Arab Emirates",
-      "location": "Abu Dhabi",
+      "location": "United Arab Emirates",
       "time": "12:00:00Z",
       "slug": "united-arab-emirates"
     }
@@ -179,56 +179,56 @@
       "givenName": "Kimi",
       "familyName": "Antonelli",
       "team": "Mercedes",
-      "points": 427
+      "points": 442
     },
     {
       "position": 2,
       "givenName": "Max",
       "familyName": "Verstappen",
       "team": "Red Bull Racing",
-      "points": 316
+      "points": 341
     },
     {
       "position": 3,
       "givenName": "George",
       "familyName": "Russell",
       "team": "Mercedes",
-      "points": 282
+      "points": 294
     },
     {
       "position": 4,
-      "givenName": "Lewis",
-      "familyName": "Hamilton",
-      "team": "Ferrari",
-      "points": 275
-    },
-    {
-      "position": 5,
       "givenName": "Lando",
       "familyName": "Norris",
       "team": "McLaren",
-      "points": 274
+      "points": 284
+    },
+    {
+      "position": 5,
+      "givenName": "Lewis",
+      "familyName": "Hamilton",
+      "team": "Ferrari",
+      "points": 283
     },
     {
       "position": 6,
       "givenName": "Charles",
       "familyName": "Leclerc",
       "team": "Ferrari",
-      "points": 256
+      "points": 262
     },
     {
       "position": 7,
       "givenName": "Oscar",
       "familyName": "Piastri",
       "team": "McLaren",
-      "points": 182
+      "points": 200
     },
     {
       "position": 8,
       "givenName": "Isack",
       "familyName": "Hadjar",
       "team": "Red Bull Racing",
-      "points": 126
+      "points": 130
     },
     {
       "position": 9,
@@ -242,7 +242,7 @@
       "givenName": "Pierre",
       "familyName": "Gasly",
       "team": "Alpine",
-      "points": 52
+      "points": 54
     },
     {
       "position": 11,
@@ -263,7 +263,7 @@
       "givenName": "Oliver",
       "familyName": "Bearman",
       "team": "Haas F1 Team",
-      "points": 23
+      "points": 24
     },
     {
       "position": 14,
@@ -333,22 +333,22 @@
     {
       "position": 1,
       "name": "Mercedes",
-      "points": 709
+      "points": 736
     },
     {
       "position": 2,
       "name": "Ferrari",
-      "points": 531
+      "points": 545
     },
     {
       "position": 3,
       "name": "Red Bull Racing",
-      "points": 456
+      "points": 485
     },
     {
       "position": 4,
       "name": "McLaren",
-      "points": 456
+      "points": 484
     },
     {
       "position": 5,
@@ -358,12 +358,12 @@
     {
       "position": 6,
       "name": "Alpine",
-      "points": 87
+      "points": 89
     },
     {
       "position": 7,
       "name": "Haas F1 Team",
-      "points": 31
+      "points": 32
     },
     {
       "position": 8,

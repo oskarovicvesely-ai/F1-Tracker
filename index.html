@@ -4,23 +4,25 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>F1 Tracker</title>
+    <meta name="description" content="Kalendář závodů, předsezónní testy a tabulky jezdců i týmů Formule 1." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,400;0,600;0,700;0,900;1,700;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <div class="stripe" aria-hidden="true"></div>
     <div class="app-shell">
       <header class="topbar">
         <div class="brand-wrap">
-          <div class="brand-badge">F1</div>
+          <div class="brand-badge" aria-hidden="true">F1</div>
           <div>
             <p class="eyebrow">Formula 1</p>
             <h1>Tracker</h1>
           </div>
         </div>
         <div class="topbar-actions">
-          <div class="season-pill" id="season-pill">Načítám sezónu...</div>
+          <div class="season-pill" id="season-pill">Načítám sezónu…</div>
           <a class="calendar-link" href="https://ics.ecal.com/ecal-sub/6955b7c2c71b490002731b8a/Formula%201.ics" target="_blank" rel="noreferrer">
             Odebírat kalendář
           </a>
@@ -29,33 +31,43 @@
 
       <main>
         <section class="hero">
-          <div class="hero-copy">
-            <p class="eyebrow accent">Live přehled</p>
-            <h2>Kalendář jezdců i týmů</h2>
-            <p class="lead">
-              Sleduj aktuální F1 sezónu, závody a tabulky pilotů i konstruktorů v jednom místě.
-            </p>
+          <div class="hero-main">
+            <p class="eyebrow accent" id="hero-kicker">Příští závod</p>
+            <h2 id="hero-title">—</h2>
+            <p class="hero-sub" id="hero-sub"></p>
+            <div class="countdown" id="countdown" aria-live="off">
+              <div class="count-cell"><strong id="cd-days">–</strong><span>dní</span></div>
+              <div class="count-cell"><strong id="cd-hours">–</strong><span>hodin</span></div>
+              <div class="count-cell"><strong id="cd-minutes">–</strong><span>minut</span></div>
+              <div class="count-cell"><strong id="cd-seconds">–</strong><span>sekund</span></div>
+            </div>
           </div>
-
-          <div class="summary-grid">
-            <article class="summary-card">
+          <div class="hero-stats">
+            <article class="stat">
               <span class="label">Aktuální kolo</span>
               <strong id="current-round">—</strong>
             </article>
-            <article class="summary-card">
+            <article class="stat">
               <span class="label">Příští závod</span>
               <strong id="next-race">—</strong>
             </article>
-            <article class="summary-card">
-              <span class="label">Vedení</span>
+            <article class="stat">
+              <span class="label">Vedení šampionátu</span>
               <strong id="leader-driver">—</strong>
             </article>
           </div>
         </section>
 
+        <section class="panel testing-panel" id="testing-panel" hidden>
+          <div class="panel-header">
+            <h3><span class="panel-kicker">Před sezónou</span>Předsezónní testy</h3>
+          </div>
+          <div id="testing-list" class="testing-list"></div>
+        </section>
+
         <section class="panel">
           <div class="panel-header">
-            <h3>Kalendář</h3>
+            <h3><span class="panel-kicker">Sezóna</span>Kalendář závodů</h3>
           </div>
           <div id="race-calendar" class="race-list"></div>
         </section>
@@ -63,7 +75,7 @@
         <section class="panel archive-panel">
           <details class="archive-details" open>
             <summary class="panel-header archive-summary">
-              <h3>Už odjeté závody</h3>
+              <h3><span class="panel-kicker">Výsledky</span>Už odjeté závody</h3>
               <span class="archive-toggle" aria-hidden="true"></span>
             </summary>
             <div id="completed-races" class="mini-race-list" aria-live="polite"></div>
@@ -73,17 +85,12 @@
         <section class="standings-grid">
           <div class="panel">
             <div class="panel-header">
-              <h3>Pořadí jezdců</h3>
+              <h3><span class="panel-kicker">Šampionát</span>Pořadí jezdců</h3>
             </div>
             <div class="table-wrap table-scroll">
               <table>
                 <thead>
-                  <tr>
-                    <th>#</th>
-                    <th>Jezdec</th>
-                    <th>Tým</th>
-                    <th>Body</th>
-                  </tr>
+                  <tr><th>#</th><th>Jezdec</th><th>Tým</th><th class="num">Body</th></tr>
                 </thead>
                 <tbody id="driver-standings"></tbody>
               </table>
@@ -92,16 +99,12 @@
 
           <div class="panel">
             <div class="panel-header">
-              <h3>Pořadí týmů</h3>
+              <h3><span class="panel-kicker">Šampionát</span>Pořadí týmů</h3>
             </div>
             <div class="table-wrap table-scroll">
               <table>
                 <thead>
-                  <tr>
-                    <th>#</th>
-                    <th>Tým</th>
-                    <th>Body</th>
-                  </tr>
+                  <tr><th>#</th><th>Tým</th><th class="num">Body</th></tr>
                 </thead>
                 <tbody id="constructor-standings"></tbody>
               </table>
@@ -109,6 +112,10 @@
           </div>
         </section>
       </main>
+
+      <footer class="footer">
+        <p>Neoficiální fanouškovský přehled. Data: formula1.com.</p>
+      </footer>
     </div>
 
     <script src="script.js"></script>

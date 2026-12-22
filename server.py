@@ -80,6 +80,22 @@ GRID_2027 = [
     ('Cadillac', [('Sergio', 'Perez'), ('Valtteri', 'Bottas')]),
 ]
 
+# Official pre-season testing per season (formula1.com calendar).
+# 2027: a single four-day test in Bahrain, 24-27 February, confirmed when
+# the 2027 calendar was published in September 2026. Daily running times
+# were not published yet.
+TESTING = {
+    2027: [{
+        'name': 'Formula 1 Aramco Pre-Season Testing 2027',
+        'location': 'Bahrain International Circuit, Sakhir',
+        'startDate': '2027-02-24',
+        'endDate': '2027-02-27',
+        'days': 4,
+        'note': 'Jediný oficiální předsezónní test sezóny 2027. '
+                'Denní časy zatím nebyly zveřejněny.',
+    }],
+}
+
 MIN_RACES = 20  # a real F1 season has 20+ rounds; less means partial data
 
 
@@ -385,6 +401,7 @@ def build_payload(season: int | None = None, today: date | None = None) -> dict:
         'nextRace': next_race['name'] if next_race else None,
         'leader': leader,
         'races': races,
+        'testing': TESTING.get(season, []),
         'driverStandings': driver_standings,
         'constructorStandings': constructor_standings,
         'calendarSubscribeUrl': ICS_URL,

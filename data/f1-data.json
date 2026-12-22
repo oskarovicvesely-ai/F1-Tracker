@@ -198,6 +198,16 @@
       "sprint": true
     }
   ],
+  "testing": [
+    {
+      "name": "Formula 1 Aramco Pre-Season Testing 2027",
+      "location": "Bahrain International Circuit, Sakhir",
+      "startDate": "2027-02-24",
+      "endDate": "2027-02-27",
+      "days": 4,
+      "note": "Jediný oficiální předsezónní test sezóny 2027. Denní časy zatím nebyly zveřejněny."
+    }
+  ],
   "driverStandings": [
     {
       "position": 1,

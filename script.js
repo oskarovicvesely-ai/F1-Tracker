@@ -220,7 +220,7 @@ function renderDriverStandings(standings) {
       <td><span class="rank-badge">${entry.position}</span></td>
       <td><div class="driver-cell">
         <span class="team-bar" style="background:${teamColor(entry.team)}"></span>
-        <span><span class="driver-name">${escapeHtml(entry.givenName)} ${escapeHtml(entry.familyName)}</span><span class="driver-code">${escapeHtml(driverCode(entry))}</span></span>
+        <span><span class="driver-code">${escapeHtml(driverCode(entry))}</span><span class="driver-name">${escapeHtml(entry.givenName)} ${escapeHtml(entry.familyName)}</span></span>
       </div></td>
       <td><span class="team-name">${escapeHtml(entry.team)}</span></td>
       <td class="num points">${entry.points}</td>
